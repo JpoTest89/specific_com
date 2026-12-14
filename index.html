@@ -1,59 +1,11 @@
-<!DOCTYPE html>
-<html lang="th">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ทดสอบระบบประเมินspecific Competency</title>
-<meta name="description" content="ทดสอบระบบประเมินspecific Competency">
-<style>
-  html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#1a3c6e}
-  #loading{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;
-    justify-content:center;gap:14px;background:#1a3c6e;color:#fff;
-    font-family:'Segoe UI',Tahoma,sans-serif;transition:opacity .35s ease;z-index:2}
-  #loading.hide{opacity:0;pointer-events:none}
-  .spinner{width:38px;height:38px;border:4px solid rgba(255,255,255,.25);
-    border-top-color:#fff;border-radius:50%;animation:spin .9s linear infinite}
-  @keyframes spin{to{transform:rotate(360deg)}}
-  #loading p{margin:0;font-size:15px;opacity:.9}
-  iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:1}
-</style>
+<!doctype html>
+<html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ประเมินสมรรถนะเฉพาะ RN</title>
+<style>body{margin:0;font:18px system-ui;text-align:center}iframe{display:block;width:100%;height:100dvh;border:0}</style>
+<body><iframe title="ระบบประเมินสมรรถนะ RN" allow="clipboard-write"></iframe>
 <script>
-  // ยืนยันให้หน้าระบบ (Apps Script) ว่าถูกเปิดผ่านหน้านี้ — ต้องอยู่ก่อน <iframe>
-  window.addEventListener('message', function (e) {
-    if (!/^https:\/\/[a-z0-9-]+-script\.googleusercontent\.com$/i.test(e.origin)) return;
-    if (e.data && e.data.type === 'sdi-hello' && e.source) {
-      e.source.postMessage({ type: 'sdi-ok' }, e.origin);
-    }
-  });
-</script>
-</head>
-<body>
-  <div id="loading" role="status" aria-live="polite">
-    <div class="spinner"></div>
-    <p>กำลังโหลดทดสอบระบบประเมินspecific Competency..</p>
-  </div>
-
-  <script>
-    (function () {
-      // URL deployment ปัจจุบันของ Google Apps Script
-      var p = [
-      '==wYlhXZvQEMZBnNSFkSfZUW',
-      'TJkUzIURx00QtRGSx9WYJJ2M',
-      'INkcZJUb09UUH9UOGpmWysmU',
-      'JZldC5GbClWOtA3RY9Ve4ITN',
-      '5J2Y5Z2SB9ycvM3byNWYt9Sb',
-      'vNmLlx2Zv92ZuQHcpJ3Yz9yL',
-      '6MHc0RHa'
-      ];
-      var f = document.createElement('iframe');
-      f.id = 'sdi-app';
-      f.title = 'ทดสอบระบบประเมินspecific Competency';
-      f.referrerPolicy = 'strict-origin-when-cross-origin';
-      f.allow = 'clipboard-write';
-      f.onload = function () { document.getElementById('loading').classList.add('hide'); };
-      f.src = atob(p.join('').split('').reverse().join(''));
-      document.body.appendChild(f);
-    })();
-  </script>
-</body>
-</html>
+const url=new URL("https://script.google.com/macros/s/AKfycby528y_XGp-9iBlnBvVIRk2ZjF9OGQOtmBYrCH3bIaoqHdmCM1EB3RBSYF_JAR6pY0D/exec");
+url.searchParams.set("action","app");
+if(url.pathname.includes("REPLACE_DEPLOYMENT_ID")) document.body.textContent="กรุณากำหนด URL Web App ใน github_index.html";
+else document.querySelector("iframe").src=url.href;
+</script></body></html>
